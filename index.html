@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Huellas con Voz · Maltrato animal en México · Equipo 2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f6faf3;
+            --card: #fff;
+            --tx: #1e2d22;
+            --mu: #5b6b5f;
+            --g: #2e7d4f;
+            --g2: #a8d5b5;
+            --soft: #e3f1e6;
+            --ac: #c98b3a;
+            color-scheme: light;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #121a14;
+                --card: #1b261e;
+                --tx: #e6efe8;
+                --mu: #9fb2a4;
+                --g: #6fcf97;
+                --g2: #2f5a3d;
+                --soft: #22352a;
+                --ac: #e0b06a;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #121a14;
+            --card: #1b261e;
+            --tx: #e6efe8;
+            --mu: #9fb2a4;
+            --g: #6fcf97;
+            --g2: #2f5a3d;
+            --soft: #22352a;
+            --ac: #e0b06a;
+            color-scheme: dark
+        }
+
+        html {
+            scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 60px);
+            scroll-behavior: smooth
+        }
+
+        .tag {
+            font-size: 20px;
+            background: var(--ac);
+            padding: 5px 16px;
+            border-radius: 99px;
+            font-weight: 900;
+        }
+
+        #team_name {
+            font-size: 25px;
+            margin: 10px
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--tx);
+            font: 16px/1.65 Nunito, system-ui, sans-serif
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Fredoka, system-ui, sans-serif;
+            line-height: 1.2
+        }
+
+        nav {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 9;
+            background: var(--g);
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 8px
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            z-index: 10;
+            background: var(--g)
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            white-space: nowrap;
+            padding: 6px 12px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, .15);
+            font-weight: 700;
+            font-size: 14px
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, .3)
+        }
+
+        header {
+            text-align: center;
+            padding: 48px 16px;
+            background: linear-gradient(160deg, var(--soft), var(--bg))
+        }
+
+        header .big {
+            font-size: 64px
+        }
+
+        header h1 {
+            font-size: clamp(28px, 6vw, 46px);
+            margin: 8px 0;
+            color: var(--g)
+        }
+
+        .team {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 18px
+        }
+
+        .team span {
+            background: var(--card);
+            border: 2px solid var(--g2);
+            border-radius: 99px;
+            padding: 4px 12px;
+            font-size: 14px
+        }
+
+        main {
+            max-width: 860px;
+            margin: auto;
+            padding: 0 16px 40px
+        }
+
+        section {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 22px;
+            margin: 22px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .06)
+        }
+
+        section h2 {
+            color: var(--g);
+            margin-top: 0
+        }
+
+        section h2 small {
+            display: block;
+            font-size: 14px;
+            color: var(--mu)
+        }
+
+        .box {
+            background: var(--soft);
+            border-left: 5px solid var(--g);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin: 12px 0
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 10px
+        }
+
+        .grid div {
+            background: var(--soft);
+            border-radius: 14px;
+            padding: 12px
+        }
+
+        .grid b {
+            display: block;
+            font-size: 22px
+        }
+
+        blockquote {
+            margin: 12px 0;
+            padding: 10px 16px;
+            border-left: 4px solid var(--ac);
+            font-style: italic;
+            color: var(--mu)
+        }
+
+        .fig {
+            font-size: 46px;
+            text-align: center;
+            letter-spacing: 10px
+        }
+
+        .card {
+            border: 2px solid var(--g2);
+            border-radius: 14px;
+            padding: 12px;
+            margin: 8px 0;
+            cursor: pointer
+        }
+
+        .card .r {
+            display: none;
+            margin-top: 6px;
+            color: var(--mu)
+        }
+
+        .card.on .r {
+            display: block
+        }
+
+        button {
+            font: 700 15px Nunito, sans-serif;
+            border: 0;
+            border-radius: 99px;
+            padding: 8px 16px;
+            background: var(--g);
+            color: #fff;
+            cursor: pointer;
+            margin: 3px
+        }
+
+        .opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: var(--soft);
+            color: var(--tx);
+            border-radius: 12px
+        }
+
+        .ok {
+            background: #3aa66a !important;
+            color: #fff !important
+        }
+
+        .bad {
+            background: #d9534f !important;
+            color: #fff !important
+        }
+
+        #sopa {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2px;
+            max-width: 420px;
+            margin: auto;
+            user-select: none
+        }
+
+        #sopa div {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--soft);
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: clamp(11px, 3vw, 16px)
+        }
+
+        #sopa .sel {
+            background: var(--ac);
+            color: #fff
+        }
+
+        #sopa .f {
+            background: var(--g);
+            color: #fff
+        }
+
+        #words span {
+            display: inline-block;
+            margin: 3px;
+            padding: 2px 10px;
+            border-radius: 99px;
+            background: var(--soft)
+        }
+
+        #words .done {
+            text-decoration: line-through;
+            opacity: .5
+        }
+
+        .refs p {
+            padding-left: 2em;
+            text-indent: -2em;
+            margin: 8px 0;
+            font-size: 15px
+        }
+
+        a {
+            color: var(--g)
+        }
+
+        footer {
+            text-align: center;
+            color: var(--mu);
+            padding: 20px
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#t1">Qué es</a>
+        <a href="#t2">México</a>
+        <a href="#t3">Marco legal</a>
+        <a href="#t4">Denunciar</a>
+        <a href="#t5">Esterilización</a>
+        <a href="#t6">Ayudar</a>
+        <a href="#sabias">¿Sabías que?</a>
+        <a href="#mitos">Mito o realidad</a>
+        <a href="#juegos">Juegos</a>
+        <a href="#cierre">Reflexión</a>
+        <a href="#refs">Referencias</a>
+    </nav>
+    <header id="inicio">
+        <div class="big">🐾🐶🐱</div>
+        <h1>Maltrato animal en animales domésticos en México</h1>
+        <p id="team_name"><b>Huellas con voz</b></p>
+        <span class="tag">Equipo 2</span>
+        <div class="team">
+            <span>Delgado Arroyo Paola Yoselin</span>
+            <span>Catonga Gutiérrez Rubí Guadalupe</span>
+            <span>Campos Solis Gloria Siomara</span><span>Landa Gutiérrez Sebastián</span>
+            <span>Lopez Espino Regina</span>
+        </div>
+    </header>
+    <main>
+        <section id="t1">
+            <h2>¿Qué es el maltrato animal?</h2>
+            <p><b>Definición:</b> Es toda acción u omisión, intencional o por negligencia, que causa dolor, sufrimiento,
+                estrés o la muerte innecesaria a un animal, o que pone en riesgo su salud y bienestar. El bienestar se
+                entiende hoy como el estado físico y mental del animal en relación con las condiciones en que vive y
+                muere (WOAH, 2024).</p>
+            <blockquote>Mellor (2016) propone ir más allá de evitar el sufrimiento: el objetivo es que los animales
+                tengan experiencias positivas, “una vida que valga la pena vivirse”.</blockquote>
+            <div class="grid">
+                <div><b>Físico</b>Golpes, heridas, mutilaciones, envenenamiento.</div>
+                <div><b>Negligencia</b>Falta de agua, alimento, refugio o atención veterinaria.</div>
+                <div><b>Psicológico</b>Aislamiento, encierro permanente, gritos, miedo constante.</div>
+                <div><b>Abandono</b>Dejarlo en la calle, azoteas o casas vacías.</div>
+                <div><b>Explotación</b>Peleas, criaderos clandestinos, venta ilegal.</div>
+            </div>
+            <p><b>Causas:</b> desconocimiento de las necesidades de la especie, falta de educación y de recursos,
+                normalización cultural de la violencia, acumulación de animales y baja percepción de castigo. <br>
+                <b>Consecuencias:</b> lesiones, enfermedades, alteraciones del comportamiento (miedo, agresividad),
+                muerte, y riesgos de salud pública como zoonosis y mordeduras.
+            </p>
+            <div class="box"><b>El “vínculo”:</b> la crueldad hacia animales se asocia con otras formas de violencia;
+                Ascione (1993) documentó su relación con conductas violentas en niños y entornos familiares.</div>
+            <p><b>Ejemplos:</b> perros amarrados en azoteas bajo el sol, gatos envenenados en colonias, cachorros
+                vendidos en la vía pública sin vacunas, mascotas abandonadas tras vacaciones.</p>
+        </section>
+
+        <section id="t2">
+            <h2>Panorama del maltrato animal en México</h2>
+            <p>México es un país con muchos animales de compañía, lo que hace más visible el problema de la tenencia
+                irresponsable.</p>
+            <div class="grid">
+                <div><b>69.8 %</b>De los hogares tenía al menos una mascota (INEGI, 2021).</div>
+                <div><b>≈ 80 M</b>De animales de compañía en el país.</div>
+                <div><b>43.8 M</b>De perros, la especie más común.</div>
+                <div><b>16.2 M</b>De gatos.</div>
+            </div>
+            <p><b>Especies más afectadas:</b> perros y gatos, por ser los más numerosos; en especial los animales en
+                situación de calle, de criaderos clandestinos y los de razas usadas para peleas.</p>
+            <p><b>Situación actual:</b> las cifras oficiales sobre casos son limitadas porque muchas denuncias no se
+                registran o se atienden a nivel municipal; esto dificulta medir el problema. <b>Consecuencias
+                    sociales:</b> perros y gatos sin hogar, aumento de mordeduras, contaminación por heces, gasto
+                público en control animal y normalización de la violencia.</p>
+        </section>
+
+        <section id="t3">
+            <h2>Marco legal</h2>
+            <div class="box"><b>Constitución (2024).</b> El 2 de diciembre de 2024 se publicó en el DOF la reforma a
+                los artículos 3°, 4° y 73: el artículo 4° establece que <b>queda prohibido el maltrato a los
+                    animales</b> y el Estado debe garantizar su protección y cuidado; el 3° incluye la protección animal
+                en los planes de estudio, y el 73 faculta al Congreso para expedir una ley general.</div>
+            <p><b>Ley General (2026).</b> Derivada de esa reforma, la Cámara de Diputados aprobó el 18 de noviembre de
+                2026 la <i>Ley General en Materia de Bienestar, Cuidado y Protección de los Animales</i>, que los
+                reconoce como seres sintientes, crea un Registro Nacional de Animales de Compañía y prevé sanciones por
+                maltrato; se envió al Ejecutivo para su publicación (Expansión Política, 2026).</p>
+            <p><b>Legislación estatal.</b> Las entidades tienen sus propias leyes de protección animal y muchos códigos
+                penales tipifican el maltrato como delito. Ejemplos: Ciudad de México (Código Penal, arts. 350 Bis y 350
+                Ter, con prisión y multa, agravadas si el animal muere) y Estado de México, que en 2026 aprobó una nueva
+                ley con registro obligatorio de animales de compañía y multas de hasta unos 35 mil pesos.</p>
+            <p><b>Instituciones:</b> Fiscalías estatales, PAOT (CDMX), Brigada de Vigilancia Animal (SSC-CDMX),
+                SEMARNAT/PROFEPA (fauna silvestre), SENASICA (sanidad animal), centros municipales de control animal.
+            </p>
+        </section>
+
+        <section id="t4">
+            <h2>¿Cómo denunciar?</h2>
+            <p><b>Pasos:</b> <br> 1. Identifica el lugar exacto y, si es seguro, observa sin confrontar.</p>
+            <p>2. Reúne evidencia.</p>
+            <p>3. Acude a la autoridad o presenta la denuncia en línea.</p>
+            <p>4. Guarda tu folio y da seguimiento.</p>
+            <div class="grid">
+                <div><b>911</b>Emergencias en curso.</div>
+                <div><b>Fiscalía</b>Si el maltrato es delito en tu estado.</div>
+                <div><b>PAOT</b>Denuncia ciudadana en CDMX.</div>
+                <div><b>Municipio</b>Protección civil o bienestar animal local.</div>
+            </div>
+            <p><b>Evidencias útiles:</b> fotos y videos con fecha, dirección, descripción del animal, testigos, y el
+                reporte de un médico veterinario sobre lesiones (aquí entra el papel del MVZ y la veterinaria forense).
+            </p>
+            <div class="box">Denunciar rompe el ciclo de violencia, genera registros que muestran la magnitud del
+                problema y obliga a las autoridades a actuar.</div>
+        </section>
+
+        <section id="t5">
+            <h2>Esterilización y sobrepoblación</h2>
+            <p><b>¿Qué es?</b> Procedimiento quirúrgico que elimina la capacidad reproductiva: ovariohisterectomía en
+                hembras y orquiectomía en machos.</p>
+            <p><b>Beneficios:</b> evita camadas no deseadas, reduce el riesgo de piometra y tumores mamarios (más si se
+                hace a edad temprana), elimina el riesgo de cáncer testicular y disminuye conductas como marcaje o
+                escape. Kustritz (2007) revisó la evidencia sobre la edad óptima y concluyó que debe valorarse según
+                especie, raza y estilo de vida.</p>
+            <div class="box">Una perra puede tener dos camadas al año; sin control, su descendencia se multiplica en
+                pocos años. Más animales que hogares = más abandono y más animales en calle.</div>
+            <p><b>Tenencia responsable:</b> esterilizar, vacunar, desparasitar, identificar (placa o microchip) y nunca
+                abandonar.</p>
+        </section>
+
+        <section id="t6">
+            <h2>¿Cómo ayudar?</h2>
+            <div class="grid">
+                <div><b>Adopta</b>En lugar de comprar; evalúa tiempo, espacio y gastos.</div>
+                <div><b>Apoya</b>Dona, sé voluntario o hogar temporal en refugios.</div>
+                <div><b>Educa</b>Comparte información verídica en redes y escuelas.</div>
+                <div><b>Cuida</b>Agua, alimento, refugio, vacunas, paseos y afecto.</div>
+                <div><b>Previene</b>Denuncia, no compres en la calle, esteriliza.</div>
+            </div>
+        </section>
+
+        <section id="sabias">
+            <h2>¿Sabías que…?</h2>
+            <p><small>Toque sobre cada recuadro</small></p>
+            <div class="card" onclick="this.classList.toggle('on')">…México tiene prohibido el maltrato animal en su
+                Constitución? <i></i>
+                <div class="r">Desde la reforma al artículo 4° publicada en diciembre de 2024.</div>
+            </div>
+            <div class="card" onclick="this.classList.toggle('on')">…los perros y gatos sienten dolor y emociones?
+                <i></i>
+                <div class="r">A causa de ello, la ley los reconoce como seres sintientes.</div>
+            </div>
+            <div class="card" onclick="this.classList.toggle('on')">…casi 7 de cada 10 hogares mexicanos tienen mascota?
+                <i></i>
+                <div class="r">Según la ENBIARE 2021 del INEGI.</div>
+            </div>
+        </section>
+
+        <section id="mitos">
+            <h2>Mito o realidad</h2>
+            <p><small>Toque sobre cada recuadro</small></p>
+            <div id="mr"></div>
+        </section>
+
+        <section id="juegos">
+            <h2>Juegos didácticos</h2>
+            <h3>Sopa de letras</h3>
+            <p>Toca la primera y la última letra de cada palabra.</p>
+            <div id="sopa"></div>
+            <p id="words" style="text-align:center"></p>
+            <h3>Trivia</h3>
+            <div id="quiz"></div>
+            <p id="score"></p>
+        </section>
+
+        <section id="cierre">
+            <h2>Conclusión y reflexión</h2>
+            <p>El maltrato animal no es un problema aislado: afecta la salud de los animales, la salud pública y la
+                convivencia social. México avanzó al llevar la protección animal a la Constitución y a una ley general,
+                pero las leyes solo funcionan si la sociedad denuncia, educa y practica la tenencia responsable. Como
+                futuros médicos veterinarios zootecnistas, tenemos la responsabilidad de ser la voz de quienes no pueden
+                hablar.</p>
+            <div class="fig">🐕🤝🐈</div>
+        </section>
+
+        <section id="refs" class="refs">
+            <h2>Referencias (APA 7)</h2>
+            <p>Ascione, F. R. (1993). Children who are cruel to animals: A review of research and implications for
+                developmental psychopathology. <i>Anthrozoös, 6</i>(4), 226–247. <br> <a
+                    href="https://doi.org/10.2752/089279393787002105">https://doi.org/10.2752/089279393787002105</a></p>
+            <p>Decreto por el que se reforman y adicionan los artículos 3o., 4o. y 73 de la Constitución Política de los
+                Estados Unidos Mexicanos, en materia de protección y cuidado animal. (2024, 2 de diciembre). <i>Diario
+                    Oficial de la Federación</i>. <a
+                    href="https://sidof.segob.gob.mx/notas/5744207">https://sidof.segob.gob.mx/notas/5744207</a></p>
+            <p>Expansión Política. (2026, 19 de noviembre). <i>Ley de bienestar animal: registro de mascotas y sanciones
+                    por maltrato</i>. <br><a
+                    href="https://politica.expansion.mx/mexico/2026/11/19/ley-bienestar-animal-registro-mascotas-maltrato">https://politica.expansion.mx/mexico/2026/11/19/ley-bienestar-animal-registro-mascotas-maltrato</a>
+            </p>
+            <p>Instituto Nacional de Estadística y Geografía. (2021). <i>Encuesta Nacional de Bienestar Autorreportado
+                    (ENBIARE) 2021</i>. <a
+                    href="https://www.inegi.org.mx/programas/enbiare/2021/">https://www.inegi.org.mx/programas/enbiare/2021/</a>
+            </p>
+            <p>Kustritz, M. V. R. (2007). Determining the optimal age for gonadectomy of dogs and cats. <i>Journal of
+                    the American Veterinary Medical Association, 231</i>(11), 1665–1675. <a
+                    href="https://doi.org/10.2460/javma.231.11.1665">https://doi.org/10.2460/javma.231.11.1665</a></p>
+            <p>Mellor, D. J. (2016). Updating animal welfare thinking: Moving beyond the “Five Freedoms” towards “A Life
+                Worth Living”. <i>Animals, 6</i>(3), 21. <a
+                    href="https://doi.org/10.3390/ani6030021">https://doi.org/10.3390/ani6030021</a></p>
+            <p>Procuraduría Ambiental y del Ordenamiento Territorial de la CDMX. (s. f.). <i>Denuncia ciudadana</i>. <a
+                    href="https://paot.org.mx">https://paot.org.mx</a></p>
+            <p>World Organisation for Animal Health. (2024). <i>Código Sanitario para los Animales Terrestres</i>,
+                capítulo 7.1. <a
+                    href="https://www.woah.org/es/que-hacemos/normas/codigos-y-manuales/">https://www.woah.org/es/que-hacemos/normas/codigos-y-manuales/</a>
+            </p>
+        </section>
+    </main>
+    <script>
+        const M = [["Los gatos negros traen mala suerte.", "MITO: es una superstición que los pone en riesgo de maltrato y abandono."], ["Una hembra debe tener al menos una camada antes de esterilizarse.", "MITO: no hay beneficio comprobado; esterilizar temprano reduce el riesgo de tumores mamarios."], ["Dejar a un perro amarrado todo el día es maltrato.", "REALIDAD: es negligencia que afecta su bienestar físico y conductual."], ["Si un animal es mío, puedo hacer con él lo que quiera.", "MITO: la Constitución prohíbe el maltrato y la tenencia implica obligaciones."]];
+        document.getElementById('mr').innerHTML = M.map(m => `<div class="card" onclick="this.classList.toggle('on')"> ${m[0]} <i></i><div class="r"><b>${m[1]}</b></div></div>`).join('');
+        const W = ["MALTRATO", "DENUNCIA", "ADOPCION", "BIENESTAR", "REFUGIO", "PERRO", "GATO", "LEY"], N = 12, G = [], pos = {};
+        for (let i = 0; i < N * N; i++)G.push('');
+        const dirs = [[0, 1], [1, 0], [1, 1]];
+        W.forEach(w => { for (let t = 0; t < 300; t++) { const [d1, d2] = dirs[Math.floor(Math.random() * 3)], r = Math.floor(Math.random() * N), c = Math.floor(Math.random() * N); if (r + d1 * (w.length - 1) >= N || c + d2 * (w.length - 1) >= N) continue; let ok = true; for (let k = 0; k < w.length; k++) { const x = G[(r + d1 * k) * N + c + d2 * k]; if (x && x !== w[k]) { ok = false; break } } if (!ok) continue; const cells = []; for (let k = 0; k < w.length; k++) { const i = (r + d1 * k) * N + c + d2 * k; G[i] = w[k]; cells.push(i) } pos[w] = cells; break } });
+        const S = document.getElementById('sopa'), L = "ABCDEFGHIJLMNOPRSTUV";
+        G.forEach((ch, i) => { const d = document.createElement('div'); d.textContent = ch || L[Math.floor(Math.random() * L.length)]; d.onclick = () => pick(i, d); S.appendChild(d) });
+        const wd = document.getElementById('words'); wd.innerHTML = Object.keys(pos).map(w => `<span id="w_${w}">${w}</span>`).join('');
+        let first = null;
+        function pick(i, d) {
+            if (first === null) { first = i; d.classList.add('sel'); return }
+            S.children[first].classList.remove('sel'); for (const w in pos) { const p = pos[w]; if ((p[0] === first && p[p.length - 1] === i) || (p[0] === i && p[p.length - 1] === first)) { p.forEach(j => S.children[j].classList.add('f')); document.getElementById('w_' + w).classList.add('done') } } first = null
+        }
+        const Q = [["¿Qué artículo constitucional prohíbe el maltrato animal?", ["Art. 4°", "Art. 27", "Art. 123"], 0], ["¿Cuál es la especie de compañía más común en México?", ["Gato", "Perro", "Ave"], 1], ["La falta de atención veterinaria es un tipo de…", ["Explotación", "Negligencia", "Abandono"], 1], ["La ovariohisterectomía reduce el riesgo de…", ["Piometra", "Rabia", "Moquillo"], 0], ["Ante un maltrato en curso debes llamar al…", ["089", "911", "070"], 1]];
+        let sc = 0, ans = 0; const qz = document.getElementById('quiz');
+        Q.forEach((q, n) => { const b = document.createElement('div'); b.innerHTML = `<p><b>${n + 1}. ${q[0]}</b></p>`; q[1].forEach((o, k) => { const x = document.createElement('button'); x.className = 'opt'; x.textContent = o; x.onclick = () => { if (b.dataset.d) return; b.dataset.d = 1; ans++; if (k === q[2]) { x.classList.add('ok'); sc++ } else { x.classList.add('bad'); b.querySelectorAll('button')[q[2]].classList.add('ok') } if (ans === Q.length) document.getElementById('score').innerHTML = `<b>🏆 Puntaje: ${sc}/${Q.length}</b>` }; b.appendChild(x) }); qz.appendChild(b) });
+    </script>
+</body>
+
+</html>
