@@ -312,13 +312,46 @@
         }
 
         a {
-            color: var(--g)
+            color: var(--g);
+            overflow-wrap: anywhere;
         }
 
         footer {
             text-align: center;
             color: var(--mu);
             padding: 20px
+        }
+
+        figure {
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        figcaption {
+            font-size: 14px;
+            color: var(--mu);
+            margin-top: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        #img01 {
+            max-width: 100%;
+            height: 90%;
+            display: block;
+        }
+
+        #img02 {
+            display: block;
+            width: 60%;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        #img03 {
+            display: block;
+            width: 60%;
+            height: auto;
+            margin: 0 auto;
         }
     </style>
 </head>
@@ -376,9 +409,11 @@
             <p><b>Ejemplos:</b> perros amarrados en azoteas bajo el sol, gatos envenenados en colonias, cachorros
                 vendidos en la vía pública sin vacunas, mascotas abandonadas tras vacaciones.</p>
 
-
-            <!--Imagen 1-->
-
+            <figure>
+                <img src="imagenes/img-1.jpg" id="img01">
+                <figcaption>Perros enjaulados, privados de su libertad, sin comida demostrando el maltrato animal
+                </figcaption>
+            </figure>
         </section>
 
         <section id="t2">
@@ -420,6 +455,12 @@
 
         <section id="t4">
             <h2>¿Cómo denunciar?</h2>
+
+            <figure>
+                <img src="imagenes/img-3.jpg" id="img02">
+                <figcaption>Nos incita a denunciar cuando hay algún caso de maltrato animal</figcaption>
+            </figure>
+
             <p><b>Pasos:</b> <br> 1. Identifica el lugar exacto y, si es seguro, observa sin confrontar.</p>
             <p>2. Reúne evidencia.</p>
             <p>3. Acude a la autoridad o presenta la denuncia en línea.</p>
@@ -435,8 +476,6 @@
             </p>
             <div class="box">Denunciar rompe el ciclo de violencia, genera registros que muestran la magnitud del
                 problema y obliga a las autoridades a actuar.</div>
-
-            <!--Imagen 3-->
         </section>
 
         <section id="t5">
@@ -452,8 +491,11 @@
             <p><b>Tenencia responsable:</b> esterilizar, vacunar, desparasitar, identificar (placa o microchip) y nunca
                 abandonar.</p>
 
-
-            <!--Imagen 4-->
+            <figure>
+                <img src="imagenes/img-4.jpg" id="img03">
+                <figcaption>Gato durante un procedimiento de esterilización en quirófano. La cirugía, realizada por un
+                    médico veterinario, previene camadas no deseadas y protege la salud del animal.</figcaption>
+            </figure>
         </section>
 
         <section id="t6">
@@ -509,8 +551,11 @@
                 futuros médicos veterinarios zootecnistas, tenemos la responsabilidad de ser la voz de quienes no pueden
                 hablar.</p>
 
-
-            <!--Imagen 2-->
+            <figure>
+                <img src="imagenes/img-2.jpg" id="img04">
+                <figcaption>Mensaje de concientización contra el maltrato animal. Rechazar la crueldad hacia los
+                    animales es el primer paso para protegerlos.</figcaption>
+            </figure>
         </section>
 
         <section id="refs" class="refs">
@@ -551,18 +596,18 @@
         const W = ["MALTRATO", "DENUNCIA", "ADOPCION", "BIENESTAR", "REFUGIO", "PERRO", "GATO", "LEY"], N = 12, G = [], pos = {};
         for (let i = 0; i < N * N; i++)G.push('');
         const dirs = [[0, 1], [1, 0], [1, 1]];
-        W.forEach(w => { for (let t = 0; t < 300; t++) { const [d1, d2] = dirs[Math.floor(Math.random() * 3)], r = Math.floor(Math.random() * N), c = Math.floor(Math.random() * N); if (r + d1 * (w.length - 1) >= N || c + d2 * (w.length - 1) >= N) continue; let ok = true; for (let k = 0; k < w.length; k++) { const x = G[(r + d1 * k) * N + c + d2 * k]; if (x && x !== w[k]) { ok = false; break } } if (!ok) continue; const cells = []; for (let k = 0; k < w.length; k++) { const i = (r + d1 * k) * N + c + d2 * k; G[i] = w[k]; cells.push(i) } pos[w] = cells; break } });
+        W.forEach(w => {for (let t = 0; t < 300; t++) {const [d1, d2] = dirs[Math.floor(Math.random() * 3)], r = Math.floor(Math.random() * N), c = Math.floor(Math.random() * N); if (r + d1 * (w.length - 1) >= N || c + d2 * (w.length - 1) >= N) continue; let ok = true; for (let k = 0; k < w.length; k++) {const x = G[(r + d1 * k) * N + c + d2 * k]; if (x && x !== w[k]) {ok = false; break} } if (!ok) continue; const cells = []; for (let k = 0; k < w.length; k++) {const i = (r + d1 * k) * N + c + d2 * k; G[i] = w[k]; cells.push(i)} pos[w] = cells; break} });
         const S = document.getElementById('sopa'), L = "ABCDEFGHIJLMNOPRSTUV";
-        G.forEach((ch, i) => { const d = document.createElement('div'); d.textContent = ch || L[Math.floor(Math.random() * L.length)]; d.onclick = () => pick(i, d); S.appendChild(d) });
+        G.forEach((ch, i) => {const d = document.createElement('div'); d.textContent = ch || L[Math.floor(Math.random() * L.length)]; d.onclick = () => pick(i, d); S.appendChild(d)});
         const wd = document.getElementById('words'); wd.innerHTML = Object.keys(pos).map(w => `<span id="w_${w}">${w}</span>`).join('');
         let first = null;
         function pick(i, d) {
-            if (first === null) { first = i; d.classList.add('sel'); return }
-            S.children[first].classList.remove('sel'); for (const w in pos) { const p = pos[w]; if ((p[0] === first && p[p.length - 1] === i) || (p[0] === i && p[p.length - 1] === first)) { p.forEach(j => S.children[j].classList.add('f')); document.getElementById('w_' + w).classList.add('done') } } first = null
+            if (first === null) {first = i; d.classList.add('sel'); return }
+            S.children[first].classList.remove('sel'); for (const w in pos) {const p = pos[w]; if ((p[0] === first && p[p.length - 1] === i) || (p[0] === i && p[p.length - 1] === first)) {p.forEach(j => S.children[j].classList.add('f')); document.getElementById('w_' + w).classList.add('done')} } first = null
         }
         const Q = [["¿Qué artículo constitucional prohíbe el maltrato animal?", ["Art. 4°", "Art. 27", "Art. 123"], 0], ["¿Cuál es la especie de compañía más común en México?", ["Gato", "Perro", "Ave"], 1], ["La falta de atención veterinaria es un tipo de…", ["Explotación", "Negligencia", "Abandono"], 1], ["La ovariohisterectomía reduce el riesgo de…", ["Piometra", "Rabia", "Moquillo"], 0], ["Ante un maltrato en curso debes llamar al…", ["089", "911", "070"], 1]];
         let sc = 0, ans = 0; const qz = document.getElementById('quiz');
-        Q.forEach((q, n) => { const b = document.createElement('div'); b.innerHTML = `<p><b>${n + 1}. ${q[0]}</b></p>`; q[1].forEach((o, k) => { const x = document.createElement('button'); x.className = 'opt'; x.textContent = o; x.onclick = () => { if (b.dataset.d) return; b.dataset.d = 1; ans++; if (k === q[2]) { x.classList.add('ok'); sc++ } else { x.classList.add('bad'); b.querySelectorAll('button')[q[2]].classList.add('ok') } if (ans === Q.length) document.getElementById('score').innerHTML = `<b>🏆 Puntaje: ${sc}/${Q.length}</b>` }; b.appendChild(x) }); qz.appendChild(b) });
+        Q.forEach((q, n) => {const b = document.createElement('div'); b.innerHTML = `<p><b>${n + 1}. ${q[0]}</b></p>`; q[1].forEach((o, k) => {const x = document.createElement('button'); x.className = 'opt'; x.textContent = o; x.onclick = () => {if (b.dataset.d) return; b.dataset.d = 1; ans++; if (k === q[2]) {x.classList.add('ok'); sc++} else {x.classList.add('bad'); b.querySelectorAll('button')[q[2]].classList.add('ok')} if (ans === Q.length) document.getElementById('score').innerHTML = `<b>🏆 Puntaje: ${sc}/${Q.length}</b>`}; b.appendChild(x)}); qz.appendChild(b)});
     </script>
 </body>
 
